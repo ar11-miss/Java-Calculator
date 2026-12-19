@@ -21,8 +21,10 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Run tests
-        run: mvn -B test
+      - run: mvn -B test
 
-      - name: Build project
-        run: mvn -B package
+      - run: mvn -B package
+      - uses: actions/upload-artifact@v4
+      with:
+          name: java-claculator-jar
+          path: target/*.jar
